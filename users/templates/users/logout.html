@@ -1,0 +1,14 @@
+<h1>
+    do you really want to log out?
+</h1>
+<div>
+    <section>
+        <button><a href="{% url 'dashboard' %}">cancel</a></button>
+    </section>
+    <section>
+        <form action="" method='POST'>
+            {% csrf_token %}
+            <button type="submit"><a href="{% url 'identify' %}">logout</a></button>
+        </form>
+    </section>
+</div>

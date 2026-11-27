@@ -1,0 +1,13 @@
+{% extends "users/base.html" %}
+{% block content %}
+  <h2>What's your phone number or email?</h2>
+
+  <form method="post">
+    {% csrf_token %}
+    {{ form.identifier }}
+    {% for error in form.identifier.errors %}
+      <p class="error">{{ error }}</p>
+    {% endfor %}
+    <button type="submit">Continue</button>
+  </form>
+{% endblock %}
