@@ -1,0 +1,21 @@
+<h1>
+    this is profile page of {{ user.first_name }} {{ user.last_name }}
+</h1>
+<div>
+    <a href="{% url 'dashboard' %}">back to dashboard</a>
+</div>
+<div>
+    <span>
+        Name: {{ user.first_name }} {{ user.last_name }}
+    </span>
+    <span>
+        Email: {{ user.email }}
+    </span>
+    <span>
+        {% if user.mobile %}
+            Mobile: {{ user.mobile }}
+        {% else %}
+            Mobile: Not provided
+        {% endif %}
+    </span>
+</div>
