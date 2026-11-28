@@ -12,7 +12,9 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 
 from pathlib import Path
 import os
+from dotenv import load_dotenv
 
+load_dotenv()
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -32,6 +34,7 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
+    'anymail',
     'users',
     'trip',
     'django.contrib.admin',
@@ -41,9 +44,9 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'allauth',
-    'allauth.account,'
+    'allauth.account',
     'allauth.socialaccount',
-    'allauth.socialaccount.provider.google',
+    'allauth.socialaccount.providers.google',
 ]
 
 MIDDLEWARE = [
@@ -148,7 +151,7 @@ ACCOUNT_SIGNUP_FIELDS = ["email*"]
 
 # no allauth password signup or login pages: Google only
 SOCIALACCOUNT_ONLY = True
-
+ACCOUNT_EMAIL_VERIFICATION = "none"
 SOCIALACCOUNT_PROVIDERS = {
     "google": {
         "SCOPE": ["profile", "email"],
@@ -163,4 +166,15 @@ SOCIALACCOUNT_PROVIDERS = {
 }
 SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT = True
 
-#-----------------------------------------------------------------------------------------------------------
+#----------------------------------------------------------------------------------------------------------
+
+#---------------------------Anymail Brevo configuration----------------------------------------------------
+
+EMAIL_BACKEND = os.getenv('EMAIL_BACKEND')
+DEFAULT_FROM_EMAIL = os.getenv('DEFAULT_FROM_EMAIL')
+EMAIL_VERIFICATION = os.getenv('EMAIL_VERIFICATION')
+EMAIL_OTP_EXPIRY_MINUTES = os.getenv('EMAIL_OTP_EXPIRY_MINUTES')
+ANYMAIL = {
+    'BREVO_API_KEY': os.getenv('BREVO_API_KEY')
+}
+#----------------------------------------------------------------------------------------------------------
