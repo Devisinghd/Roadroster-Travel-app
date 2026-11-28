@@ -44,6 +44,10 @@ class User(AbstractUser):
     def __str__(self):
         return self.email or self.phone or f"User #{self.pk}"
 
+    @property
+    def has_complete_profile(self):
+        return bool(self.first_name.strip() and self.last_name.strip())
+
 class LoginOTP(models.Model):
     identifier = models.CharField( max_length=254, db_index=True)
     code_hash = models.CharField(max_length=128)

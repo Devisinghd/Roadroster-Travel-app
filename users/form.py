@@ -1,8 +1,10 @@
 from django import forms
-from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth import get_user_model
 from django.core.validators import validate_email
 from django.core.exceptions import ValidationError
 import phonenumbers
+
+User = get_user_model()
 
 class IdentifierForm(forms.Form):
     identifier = forms.CharField(label="Phone number or email",max_length=255)
@@ -23,3 +25,14 @@ class IdentifierForm(forms.Form):
 
 class OTPForm(forms.Form):
     code = forms.CharField(min_length=6, max_length=6)
+
+class ProfileForm(forms.ModelForm):
+    class Meta:
+        model = User
+        fields = ['first_name', 'last_name']
+
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for field in self.fields.values():
+            field.required = True

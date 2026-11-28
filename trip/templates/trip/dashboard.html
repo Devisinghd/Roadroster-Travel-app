@@ -1,12 +1,28 @@
+{% extends "users/base.html" %}
+{% block content %}
+
 <h1>
     this is front dashboard
 </h1>
+<div class="account dropdown mx-2">
+    <div class="dropdown-toggle" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
+        <span class="material-symbols-outlined">
+            <a href="{% url 'profile' %}">Persnol info</a>
+        </span>
+    </div>
+    <div>
+        <span>
+            <a href="#">Book trip</a>
+        </span>
+    </div>
+</div>
 <div>
     {% if user.is_authenticated %}
-        <p>Welcome!</p>
+        <p>Welcome {{ user.first_name }} {{ user.last_name }}!</p>
         <a href="{% url 'logout' %}">logout</a>
     {% else %}
         <p>You are not logged in.</p>
         <a href="{% url 'identify' %}">login</a>
     {% endif %}
 </div>
+{% endblock %}

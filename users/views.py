@@ -1,9 +1,10 @@
 from django.shortcuts import render, redirect
 from django.contrib import messages
 from django.contrib.auth import login, get_user_model, logout as auth_logout
-from .form import IdentifierForm, OTPForm
+from .form import IdentifierForm, OTPForm, ProfileForm
 from .otp import check_otp, send_otp
 from django.views.decorators.http import require_POST
+from django.contrib.auth.decorators import login_required
 # Create your views here.
 
 User = get_user_model()
@@ -35,6 +36,8 @@ def verify_otp(request):
 
             del request.session["otp_identifier"]
             login(request, user, backend="django.contrib.auth.backends.ModelBackend")
+            if not request.user.has_complete_profile:
+                return redirect('complete_profile')
             return redirect('dashboard')
         form.add_error("code", "Invalid or expired code.")
     return render(request, 'users/verify_otp.html', {'form': form, 'identifier':identifier})
@@ -54,3 +57,17 @@ def logout_view(request):
     if request.method == 'POST':
         auth_logout(request)
     return render(request, 'users/logout.html')
+
+@login_required
+def complete_profile(request):
+    if request.user.has_complete_profile:
+        return redirect('dashboard')
+
+    form = ProfileForm(request.POST or None, instance=request.user)
+    if request.method == 'POST' and form.is_valid():
+        form.save()
+        return redirect('dashboard')
+    return render(request, 'users/complete_profile.html', {'form':form})
+
+def profile(request):
+    return render(request, 'users/profile.html')
