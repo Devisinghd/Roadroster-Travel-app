@@ -36,7 +36,6 @@ ALLOWED_HOSTS = []
 INSTALLED_APPS = [
     'anymail',
     'users',
-    'trip',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
