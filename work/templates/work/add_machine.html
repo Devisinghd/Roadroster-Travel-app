@@ -1,0 +1,10 @@
+<form action="" method='POST'>
+    {% csrf_token %}
+    <section>
+        <h3>Machine konsi hai</h3>{{ form.machine_kind }}
+    </section>
+    <section>
+        Machine ke registery number(optional):{{ form.reg_number }}
+    </section>
+    <button type='submit'>save</button>
+</form>

@@ -1,0 +1,13 @@
+<form action="" method='POST'>
+    {% csrf_token %}
+    <section>
+        <h3>Machine konsi hai</h3>{{ form.machine_kind }}
+    </section>
+    <section>
+       kaam konsa hai:{{ form.work_name }}
+    </section>
+    <section>
+        Prati ghante ka kya rate hai: {{ form.rate_per_hour }}
+    </section>
+    <button type='submit'>save</button>
+</form>
