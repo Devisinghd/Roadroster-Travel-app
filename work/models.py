@@ -2,6 +2,7 @@ from django.db import models
 from django.conf import settings
 from datetime import date
 import uuid
+from django.db.models import F, Q, Sum
 # Create your models here.
 
 class Machine(models.Model):
@@ -46,5 +47,10 @@ class Farmer(models.Model):
     pulic_token = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
 
     def balance(self):
-        charged = self.jobs.filter
+        charged = self.jobs.filter(status=Jobs.Status.FINISHED).aggregate(s=Sum('amount'))['s'] or None
+        paid = self.payments.aggregate(s=Sum('amount'))['s'] or None
+        return charged - paid
+
+    def __str__(self):
+        return f"{self.name} {self.village}" if self.village else self.name
 
