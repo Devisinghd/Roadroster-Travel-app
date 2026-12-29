@@ -1,6 +1,7 @@
 from django.db import models
 from django.conf import settings
 from datetime import date
+import uuid
 # Create your models here.
 
 class Machine(models.Model):
@@ -33,4 +34,17 @@ class Rate(models.Model):
 
     def __str__(self):
         return f"{self.work_name} ₹{self.rate_per_hour}/घंटा"
+
+class Farmer(models.Model):
+
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name='farmer')
+
+    name = models.CharField(max_length=100)
+    phone = models.CharField(max_length=16, blank=True)
+    village = models.CharField(max_length=100, blank=True)
+    notes = models.CharField(max_length=200, blank=True)
+    pulic_token = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
+
+    def balance(self):
+        charged = self.jobs.filter
 
