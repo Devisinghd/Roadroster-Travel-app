@@ -1,0 +1,16 @@
+<form action="" method='POST'>
+    {% csrf_token %}
+    <section>
+        <h3>kisan ka naam: </h3>{{ form.name }}
+    </section>
+    <section>
+       kisaan ka phone number(optional): {{ form.phone }}
+    </section>
+    <section>
+        kisaan ke gaon ka naam: {{ form.village }}
+    </section>
+    <section>
+        koi kaam ke baat kisan se judi jo likhna chahiye ho to yaha likhe nhi to khali chod do: {{ form.notes }}
+    </section>
+    <button type='submit'>save</button>
+</form>
