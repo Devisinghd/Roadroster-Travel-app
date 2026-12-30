@@ -1,6 +1,7 @@
 from django.shortcuts import render
 from .forms import MachineForm, RateForm, FarmerForm
 from django.contrib.auth.decorators import login_required
+from .models import Farmer
 # Create your views here.
 
 @login_required
@@ -38,4 +39,7 @@ def addfarmer(request):
     else:
         form = FarmerForm()
     return render(request, 'work/add_farmer.html', {'form': form})
-    
+
+def dashboard(request):
+    farmers = Farmer.objects.all()
+    return render(request, 'work/dashboard.html', {'farmers':farmers})
