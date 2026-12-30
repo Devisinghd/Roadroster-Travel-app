@@ -20,7 +20,7 @@ class Machine(models.Model):
 
 
     def __str__(self):
-        return self.kind
+        return self.machine_kind
 
 class Rate(models.Model):
 
