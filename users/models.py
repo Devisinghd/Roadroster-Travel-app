@@ -62,25 +62,3 @@ class LoginOTP(models.Model):
     def expiry_time(cls, minutes=10):
         return timezone.now() + timedelta(minutes=minutes)
     
-
-
-class DriverProfile(models.Model):
-    class VehicleCategory(models.TextChoices):
-        SEDAN = "sedan", "Sedan (4 seats)"
-        SUV = "suv", "SUV (6-7 seats)"
-        TRAVELER = "traveler", "Tempo Traveller (12+ seats)"
-
-    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="driver_profile")
-    home_city = models.CharField(max_length=100, db_index=True)
-    licence_number = models.CharField(max_length=30)
-    vehicle_category = models.CharField(
-        max_length=20, choices=VehicleCategory.choices, default=VehicleCategory.SEDAN
-    )
-    vehicle_model = models.CharField(max_length=100)
-    vehicle_number = models.CharField(max_length=20, unique=True)
-    passenger_capacity = models.PositiveSmallIntegerField(default=4)
-    luggage_capacity = models.PositiveSmallIntegerField(default=3)
-    has_ac = models.BooleanField(default=True)
-    is_available = models.BooleanField(default=False, db_index=True)
-    is_verified = models.BooleanField(default=False)  # admin ticks this after checking documents
-    updated_at = models.DateTimeField(auto_now=True)
